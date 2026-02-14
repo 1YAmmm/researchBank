@@ -1,8 +1,14 @@
-import { account, databases, storage } from "../lib/appwrite.js";
-import { ID } from "appwrite";
+import { account } from "../lib/appwrite.js";
+import {
+  checkUserVerification,
+  sendVerificationEmail,
+} from "../lib/verification.js";
+import { uploadResearchPaper } from "../lib/uploadResearch.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   // ================= ELEMENTS =================
   const openPublishModalBtn = document.getElementById("open-publish-modal");
+
   const publishModal = document.getElementById("publish-modal");
   const closePublishModal = document.getElementById("close-publish-modal");
 
@@ -14,47 +20,72 @@ document.addEventListener("DOMContentLoaded", () => {
   const addResearcherBtn = document.getElementById("add-researcher");
   const researchersContainer = document.getElementById("researchers-container");
 
+  const featureModal = document.getElementById("feature-modal");
+  const closeFeatureModal = document.getElementById("close-feature-modal");
+  const btnVersioning = document.getElementById("btn-versioning");
+  const btnPublication = document.getElementById("btn-publication");
+
+  const researchRepoModal = document.getElementById("researchRepo-modal");
+  const closeResearchRepoModal = document.getElementById(
+    "close-researchRepo-modal"
+  );
+
+  const researchRepoForm = document.getElementById("researchRepo-form");
+
   // ================= INITIAL STATE =================
   publishModal.classList.add("hidden");
   verifyModal.classList.add("hidden");
+  featureModal.classList.add("hidden");
+  researchRepoModal.classList.add("hidden");
 
-  // ================= OPEN MODALS =================
+  // ================= OPEN MODAL =================
   openPublishModalBtn.addEventListener("click", async () => {
     try {
-      const user = await account.get();
-      if (!user.emailVerification) {
+      const isVerified = await checkUserVerification();
+
+      if (!isVerified) {
         verifyModal.classList.remove("hidden");
         return;
       }
-      publishModal.classList.remove("hidden");
+
+      featureModal.classList.remove("hidden");
     } catch (err) {
       console.error(err);
       alert("You must be logged in.");
     }
   });
 
+  // ================= CLOSE MODALS =================
   closePublishModal.addEventListener("click", () =>
     publishModal.classList.add("hidden")
   );
+
   closeVerifyModal.addEventListener("click", () =>
     verifyModal.classList.add("hidden")
   );
 
+  closeFeatureModal.addEventListener("click", () =>
+    featureModal.classList.add("hidden")
+  );
+
+  closeResearchRepoModal.addEventListener("click", () =>
+    researchRepoModal.classList.add("hidden")
+  );
+
+  // ================= FEATURE SELECTION =================
+  btnVersioning.addEventListener("click", () => {
+    featureModal.classList.add("hidden");
+    researchRepoModal.classList.remove("hidden");
+  });
+
+  btnPublication.addEventListener("click", () => {
+    featureModal.classList.add("hidden");
+    publishModal.classList.remove("hidden");
+  });
+
   // ================= SEND VERIFICATION =================
   buttonSentVerify.addEventListener("click", async () => {
-    try {
-      buttonSentVerify.disabled = true;
-      await account.createVerification(
-        "https://researchbank-eta.vercel.app/verified-account.html"
-      );
-      buttonSentVerify.textContent = "Verification Sent!";
-      buttonSentVerify.classList.replace("bg-blue-500", "bg-green-500");
-      buttonSentVerify.classList.add("text-white");
-    } catch (err) {
-      console.error(err);
-      alert(err.message || "Verification failed");
-      buttonSentVerify.disabled = false;
-    }
+    await sendVerificationEmail(buttonSentVerify);
   });
 
   // ================= ADD RESEARCHER =================
@@ -81,8 +112,8 @@ document.addEventListener("DOMContentLoaded", () => {
     researchersContainer.appendChild(wrapper);
   });
 
-  // ================= SUBMIT FORM =================
-  let isPublishing = false; // prevents double submit
+  // ================= SUBMIT PUBLISH FORM =================
+  let isPublishing = false;
 
   publishForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -90,7 +121,6 @@ document.addEventListener("DOMContentLoaded", () => {
     isPublishing = true;
 
     try {
-      // Gather form values
       const title = document.getElementById("research-title").value.trim();
       const description = document
         .getElementById("research-description")
@@ -106,10 +136,12 @@ document.addEventListener("DOMContentLoaded", () => {
         alert("Please fill all fields.");
         return;
       }
+
       if (!fileInput.files.length) {
         alert("Please upload a PDF file.");
         return;
       }
+
       const file = fileInput.files[0];
       if (file.type !== "application/pdf") {
         alert("Only PDF files are allowed.");
@@ -118,16 +150,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const user = await account.get();
       const ownerId = user.$id;
+      const email = user.email;
 
-      // ================= UPLOAD FILE =================
-      const fileId = ID.unique(); // generates new file ID every submission
-      const uploadedFile = await storage.createFile(
-        "6952637b00002e00f85d",
-        fileId,
-        file
-      );
-
-      // ================= COLLECT RESEARCHERS =================
       const researchers = Array.from(
         researchersContainer.querySelectorAll("input")
       )
@@ -135,27 +159,20 @@ document.addEventListener("DOMContentLoaded", () => {
         .filter(Boolean)
         .join("|");
 
-      // ================= CREATE DOCUMENT =================
-
-      await databases.createDocument(
-        "69525e230018d989fc0b", // Database ID
-        "pendingdocs", // Collection ID
-        "unique()", // Document ID
-        {
-          title,
-          description,
-          adviser,
-          date,
-          category,
-          researchers,
-          pdfFileId: uploadedFile.$id,
-          ownerId,
-        }
-      );
+      await uploadResearchPaper({
+        title,
+        description,
+        adviser,
+        date,
+        category,
+        researchers,
+        file,
+        ownerId,
+        email,
+      });
 
       alert("Research paper published successfully!");
 
-      // ================= RESET FORM =================
       publishForm.reset();
       researchersContainer.innerHTML = `
         <input
@@ -165,12 +182,21 @@ document.addEventListener("DOMContentLoaded", () => {
           required
         />
       `;
+
       publishModal.classList.add("hidden");
     } catch (err) {
       console.error("Publish error:", err);
       alert(err.message || "Failed to publish");
     } finally {
-      isPublishing = false; // ✅ ready for next submission
+      isPublishing = false;
     }
+  });
+
+  // ================= SUBMIT RESEARCH REPO FORM =================
+  let isRepoPublishing = false;
+
+  researchRepoForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+ 
   });
 });

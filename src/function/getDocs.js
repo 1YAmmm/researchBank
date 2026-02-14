@@ -52,21 +52,27 @@ async function init() {
   </p>
 
   <!-- Footer -->
-  <div class="flex items-center justify-between mt-4">
-    <span class="rounded-full bg-indigo-100 px-3 py-1 text-xs font-medium text-indigo-600">
-      ${doc.category || "Uncategorized"}
-    </span>
-    ${
-      doc.pdfFileId
-        ? `<a href="${storage.getFileView(
-            "6952637b00002e00f85d",
-            doc.pdfFileId
-          )}" target="_blank" class="text-sm font-medium text-indigo-600 hover:underline">
-            View PDF
-          </a>`
-        : `<span class="text-sm text-gray-400">No PDF</span>`
-    }
-  </div>
+<div class="flex items-center justify-between mt-4">
+  <span class="rounded-full bg-indigo-100 px-3 py-1 text-xs font-medium text-indigo-600">
+    ${doc.category || "Uncategorized"}
+  </span>
+
+${
+  doc.pdfFileId
+    ? `<button 
+        data-pdf="${storage.getFileView("6952637b00002e00f85d", doc.pdfFileId)}"
+        data-title="${doc.title}"
+        class="open-pdf-btn inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-md transition hover:bg-indigo-700 hover:scale-[1.03] active:scale-95">
+        Read Paper
+      </button>`
+    : `<button disabled
+        class="inline-flex items-center gap-2 rounded-xl bg-gray-200 px-4 py-2 text-xs font-semibold text-gray-500 cursor-not-allowed">
+        No PDF
+      </button>`
+}
+
+</div>
+
 `;
 
     dashboardTab.prepend(div);
@@ -77,7 +83,7 @@ async function init() {
     try {
       const result = await databases.listDocuments(
         "69525e230018d989fc0b", // Database ID
-        "approvedocs" // Collection ID
+        "approvedocs", // Collection ID
         // No query filter → retrieves ALL documents
       );
 

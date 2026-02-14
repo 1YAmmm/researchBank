@@ -12,6 +12,205 @@
     />
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
+  <!-- =================  PDF MODAL ================= -->
+  <div
+    id="pdf-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm px-3 sm:px-6"
+  >
+    <div
+      class="w-full max-w-4xl h-[75vh] sm:h-[75vh] rounded-2xl sm:rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden flex flex-col"
+    >
+      <!-- Modal Header -->
+      <div
+        class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 sm:px-6 py-4 border-b border-slate-200 bg-white/80 backdrop-blur"
+      >
+        <!-- Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div
+            class="h-10 w-10 flex items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 flex-shrink-0"
+          >
+            <!-- Icon -->
+          </div>
+
+          <div class="min-w-0">
+            <h2
+              id="pdf-title"
+              class="text-sm sm:text-base font-semibold text-slate-900 truncate"
+            >
+              Research Paper
+            </h2>
+            <p class="text-xs text-slate-500">Read</p>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex items-center justify-end gap-2 w-full sm:w-auto">
+          <!-- Open in new tab -->
+          <a
+            id="open-pdf-newtab"
+            href="#"
+            download
+            class="w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 active:scale-95"
+          >
+            Download
+          </a>
+
+          <!-- Close -->
+          <button
+            id="close-pdf-modal"
+            class="w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- PDF Viewer -->
+      <div class="flex-1 bg-slate-50">
+        <iframe id="pdf-frame" class="w-full h-full" src=""></iframe>
+      </div>
+    </div>
+  </div>
+  <!-- ================= SELECT FEATURE MODAL ================= -->
+  <div
+    id="feature-modal"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+  >
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl relative">
+
+      <!-- Close Button -->
+      <button
+        id="close-feature-modal"
+        class="absolute right-4 top-4 rounded-full p-2 text-slate-400 hover:bg-slate-100 transition"
+      >
+        ✕
+      </button>
+
+      <!-- Title -->
+      <h2 class="text-2xl font-semibold text-center mb-2 text-slate-800">
+        Select Feature
+      </h2>
+
+      <!-- Description -->
+      <p class="text-sm text-slate-600 mb-6 text-center">
+        Choose what you want to access. You can manage version history or publish research papers.
+      </p>
+
+      <!-- Buttons -->
+      <div class="space-y-4">
+
+        <!-- Repository Versioning -->
+        <button
+          id="btn-versioning"
+          class="w-full flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 text-left shadow-sm hover:bg-slate-100 transition"
+        >
+          <div>
+            <h3 class="text-sm font-semibold text-slate-800">
+              Research Repository Versioning
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">
+              Upload, update, and track versions like GitHub.
+            </p>
+          </div>
+       
+        </button>
+
+        <!-- Research Publication -->
+        <button
+          id="btn-publication"
+          class="w-full flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 text-left shadow-sm hover:bg-slate-100 transition"
+        >
+          <div>
+            <h3 class="text-sm font-semibold text-slate-800">
+              Research Publication
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">
+              Publish your research paper for others to view.
+            </p>
+          </div>
+        
+        </button>
+
+      </div>
+
+      <!-- Footer Note -->
+      <p class="text-xs text-slate-400 text-center mt-6">
+        Select a feature to proceed.
+      </p>
+
+    </div>
+  </div>
+ <!-- =================  RESEARCH REPOSITORY MODAL ================= -->
+    <div
+      id="researchRepo-modal"
+      class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+    >
+      <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl relative">
+        <!-- Close Button -->
+        <button
+           id="close-researchRepo-modal"
+          class="absolute right-4 top-4 rounded-full p-2 text-slate-400 hover:bg-slate-100 transition"
+        >
+          ✕
+        </button>
+
+        <h2 class="text-2xl font-semibold text-center mb-4">
+          Research Repository Paper
+        </h2>
+
+        <form id="researchRepo-form" class="space-y-4 max-h-[80vh] overflow-y-auto">
+          <!-- Research Title -->
+          <div>
+            <label class="block text-sm font-medium text-slate-700"
+              >Research Title</label
+            >
+            <input
+              id="researchRepo-title"
+              type="text"
+              placeholder="Enter research title"
+              class="w-full rounded-xl border px-4 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              required
+            />
+          </div>
+
+          <!-- Change logs -->
+          <div>
+            <label class="block text-sm font-medium text-slate-700"
+              >Change logs</label
+            >
+            <textarea
+              id="researchRepo-changeLog"
+              placeholder="Enter research change logs"
+              class="w-full rounded-xl border px-4 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              rows="3"
+              required
+            ></textarea>
+          </div>
+          <!-- File Upload -->
+          <div>
+            <label class="block text-sm font-medium text-slate-700"
+              >Upload PDF</label
+            >
+            <input
+              id="researchRepo-file"
+              type="file"
+              accept=".pdf"
+              class="w-full text-sm text-slate-600"
+              required
+            />
+          </div>
+
+          <!-- Submit -->
+          <button
+            id="researchRepo-button"
+            type="submit"
+            class="w-full rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-3 text-sm font-medium text-white shadow hover:scale-105 transition"
+          >
+            Publish
+          </button>
+        </form>
+      </div>
+    </div>
 
   <body class="bg-slate-50 font-[Inter] text-slate-800">
     <!-- ================= Adding researach modal ================= -->
@@ -182,9 +381,8 @@
         </button>
       </div>
     </div>
-
+    <!-- ================= SIDEBAR ================= -->
     <div class="flex h-screen overflow-hidden">
-      <!-- ================= SIDEBAR ================= -->
       <aside
         id="sidebar"
         class="fixed inset-y-0 left-0 z-40 w-72 transform -translate-x-full sm:translate-x-0 transition-transform bg-white border-r shadow-lg flex flex-col"
@@ -214,6 +412,13 @@
             class="flex items-center gap-3 rounded-xl px-4 py-3 font-medium transition hover:bg-indigo-100 hover:text-indigo-700"
           >
             Dashboard
+          </a>
+          <a
+            href="#"
+            id="research-repo-versioning-link"
+            class="flex items-center gap-3 rounded-xl px-4 py-3 font-medium transition hover:bg-indigo-100 hover:text-indigo-700"
+          >
+            Research Repository 
           </a>
           <a
             href="#"
@@ -291,9 +496,31 @@
             <div
               id="Publish-paper-dashboard"
               class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            ></div>
+          </div>
+          <div id="research-repo-panel" class="hidden">
+            <header
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 border-b pb-4"
             >
-              <!-- Example Paper Card -->
-            </div>
+              <h2 class="text-2xl font-semibold">Research Repository Papers</h2>
+              <div class="flex gap-4 flex-1 sm:flex-none">
+                <input
+                  type="text"
+                  placeholder="Search papers..."
+                  class="flex-1 rounded-xl border px-4 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                />
+                <button
+                  class="rounded-xl bg-indigo-500 px-4 py-2 text-white text-sm font-medium hover:bg-indigo-600 transition"
+                >
+                  Search
+                </button>
+              </div>
+            </header>
+
+            <div
+              id="Publish-paper-dashboard"
+              class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            ></div>
           </div>
           <!-- My Papers Panel -->
           <div id="mypapers-panel" class="hidden">
@@ -394,11 +621,12 @@
     <script type="module" src="/src/lib/sessiondestroy.js"></script>
     <script type="module" src="/src/lib/userGuard.js"></script>
     <script type="module" src="/src/mainPanelToggle.js"></script>
-    <script type="module" src="/src/function/publishpaper.js"></script>
+    <script type="module" src="/src/function/publish.js"></script>
     <script type="module" src="/src/function/getPendingDocs.js"></script>
     <script type="module" src="/src/function/getApproveDocs.js"></script>
     <script type="module" src="/src/function/getRejectDocs.js"></script>
     <script type="module" src="/src/function/getDocs.js"></script>
     <script type="module" src="/src/useraccount.js"></script>
+    <script type="module" src="/src/pdfViewer.js"></script>
   </body>
 </html>

@@ -1,4 +1,11 @@
-import { Client, Account, Users, Databases, Storage } from "node-appwrite";
+import {
+  Client,
+  Account,
+  Users,
+  Databases,
+  Storage,
+  Messaging,
+} from "node-appwrite";
 
 const client = new Client()
   .setEndpoint(process.env.APPWRITE_ENDPOINT)
@@ -9,3 +16,4 @@ export const account = new Account(client);
 export const users = new Users(client);
 export const databases = new Databases(client);
 export const storage = new Storage(client);
+export const messaging = new Messaging(client);

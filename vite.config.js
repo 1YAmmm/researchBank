@@ -9,6 +9,7 @@ export default defineConfig({
         verifiedAccount: "verified-account.html",
         adminDashboard: "admin.html",
         forgotPassword: "reset-password.html",
+        teacherDashboard: "teacher.html",
       },
     },
   },

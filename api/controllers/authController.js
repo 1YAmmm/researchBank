@@ -1,14 +1,19 @@
 import { ID } from "node-appwrite";
-import { account } from "../utils/appwrite.js";
+import { account, users } from "../utils/appwrite.js";
 
 export const registerUser = async (req, res) => {
-  const { fullname, email, password } = req.body;
+  const { fullname, email, password, label } = req.body;
 
-  if (!fullname || !email || !password) {
+  if (!fullname || !email || !password || !label) {
     return res.status(400).json({ message: "All fields are required" });
   }
 
+  if (label !== "student" && label !== "teacher") {
+    return res.status(400).json({ message: "Invalid label selected" });
+  }
+
   try {
+    // Create account
     const response = await account.create(
       ID.unique(),
       email,
@@ -16,12 +21,16 @@ export const registerUser = async (req, res) => {
       fullname
     );
 
-    res.status(201).json({
+    // Assign label (student/teacher)
+    await users.updateLabels(response.$id, [label]);
+
+    return res.status(201).json({
       message: "User created successfully",
       user: {
         id: response.$id,
         email: response.email,
         name: response.name,
+        label: label,
       },
     });
   } catch (error) {

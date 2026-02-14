@@ -14,10 +14,10 @@
       rel="stylesheet"
     />
 
-    <!-- Tailwind (CDN for now) -->
+    <!-- Tailwind  -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Favicon (simple academic icon) -->
+    <!-- Favicon  -->
     <link
       rel="icon"
       type="image/svg+xml"
@@ -74,6 +74,7 @@
             </button>
           </p>
           <button
+            id="login-btn"
             type="submit"
             class="w-full rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 py-2.5 text-sm font-medium text-white shadow-md transition hover:scale-[1.02]"
           >
@@ -114,14 +115,21 @@
             placeholder="Email address"
             class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
           />
-
-          <input
+           <input
             type="password"
             id="reg-password"
             placeholder="Password"
             class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
           />
-
+          <!-- Role Selection -->
+          <select
+            id="reg-role"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-600 focus:border-indigo-500 focus:outline-none"
+          >
+            <option value="" disabled selected>Select role</option>
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+          </select>
           <button
             type="submit"
             id="reg-button"
@@ -144,6 +152,73 @@
       </div>
     </div>
   </div>
+<!-- =================  PDF MODAL ================= -->
+<div
+  id="pdf-modal"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm px-3 sm:px-6"
+>
+  <div
+    class="w-full max-w-4xl h-[75vh] sm:h-[75vh] rounded-2xl sm:rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden flex flex-col"
+  >
+    <!-- Modal Header -->
+    <div
+      class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 sm:px-6 py-4 border-b border-slate-200 bg-white/80 backdrop-blur"
+    >
+      <!-- Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div
+          class="h-10 w-10 flex items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 flex-shrink-0"
+        >
+          <!-- Icon -->
+        </div>
+
+        <div class="min-w-0">
+          <h2
+            id="pdf-title"
+            class="text-sm sm:text-base font-semibold text-slate-900 truncate"
+          >
+            Research Paper
+          </h2>
+          <p class="text-xs text-slate-500">Read</p>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex items-center justify-end gap-2 w-full sm:w-auto">
+        <!-- Open in new tab -->
+        <a
+          id="open-pdf-newtab"
+          href="#"
+          download
+          class="w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 active:scale-95"
+          >
+          Download
+        </a>
+
+
+        <!-- Close -->
+        <button
+          id="close-pdf-modal"
+          class="w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- PDF Viewer -->
+    <div class="flex-1 bg-slate-50">
+      <iframe
+        id="pdf-frame"
+        class="w-full h-full"
+        src=""
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+
+
 
   <body
     class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-violet-50 font-[Inter] text-slate-800"
@@ -286,6 +361,20 @@
           </p>
         </div>
       </section>
+      <!-- ================= PUBLISHED PAPERS ================= -->
+      <section class="mt-24">
+        <h2 class="text-2xl font-bold">Published Research</h2>
+        <p class="mt-1 text-sm text-slate-500">
+          Explore the latest research published by our student community.
+        </p>
+
+        <!-- Placeholder for research papers -->
+        <div
+          id="Public-Publish-paper-dashboard"
+          class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          <!-- Research Paper  -->
+        </div>
     </main>
 
     <!-- ================= FOOTER ================= -->
@@ -294,9 +383,14 @@
     >
       © 2025 Research Bank · Built for Students & Researchers 🎓
     </footer>
+    <!-- Appwrite SDK -->
 
-    <script type="module" src="/src/auth.js"></script>
+    <script type="module" src="/src/sessionChecker.js"></script>
+    <script type="module" src="/src/registerAccount.js"></script>
+    <script type="module" src="/src/loginAccount.js"></script>
     <script type="module" src="/src/showRegisterLoginmodal.js"></script>
     <script type="module" src="/src/forgotPassword.js"></script>
+    <script type="module" src="/src/pdfViewer.js"></script>
+    <script type="module" src="/src/function/PublicGetDocs.js"></script>
   </body>
 </html>

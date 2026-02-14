@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Bank | Teacher Panel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <!-- ================= PDF MODAL ================= -->
+  <div
+    id="pdf-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm px-3 sm:px-6"
+  >
+    <div
+      class="w-full max-w-4xl h-[75vh] sm:h-[75vh] rounded-2xl sm:rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden flex flex-col"
+    >
+      <!-- Modal Header -->
+      <div
+        class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 sm:px-6 py-4 border-b border-slate-200 bg-white/80 backdrop-blur"
+      >
+        <!-- Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div
+            class="h-10 w-10 flex items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 flex-shrink-0"
+          ></div>
+
+          <div class="min-w-0">
+            <h2
+              id="pdf-title"
+              class="text-sm sm:text-base font-semibold text-slate-900 truncate"
+            >
+              Research Paper
+            </h2>
+            <p class="text-xs text-slate-500">Preview Document</p>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex items-center justify-end gap-2 w-full sm:w-auto">
+          <a
+            id="open-pdf-newtab"
+            href="#"
+            download
+            class="w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 active:scale-95"
+          >
+            Download
+          </a>
+
+          <button
+            id="close-pdf-modal"
+            class="w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 active:scale-95"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- PDF Viewer -->
+      <div class="flex-1 bg-slate-50">
+        <iframe id="pdf-frame" class="w-full h-full" src=""></iframe>
+      </div>
+    </div>
+  </div>
+
+    <!-- ================= VERIFY ACCOUNT MODAL ================= -->
+    <div
+      id="verify-modal"
+      class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+    >
+      <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl relative">
+        <button
+          id="close-verify-modal"
+          class="absolute right-4 top-4 rounded-full p-2 text-slate-400 hover:bg-slate-100 transition"
+        >
+          ✕
+        </button>
+
+        <h2 class="text-2xl font-semibold text-center mb-4">
+          Verify Teacher Account
+        </h2>
+
+        <p class="text-sm text-slate-600 mb-4 text-center">
+          A verification email will be sent to your registered email address.
+        </p>
+
+        <button
+          id="button-verify"
+          type="submit"
+          class="w-full rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-3 text-sm font-medium text-white shadow hover:scale-105 transition"
+        >
+          Send Verification Email
+        </button>
+      </div>
+    </div>
+    <!-- ================= SCAN / REFERENCE MODAL ================= -->
+    <div
+    id="scanReference-modal"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+    >
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl relative">
+        <!-- Close Button -->
+        <button
+        id="close-scanReference-modal"
+        class="absolute right-4 top-4 rounded-full p-2 text-slate-400 hover:bg-slate-100 transition"
+        >
+        ✕
+        </button>
+
+        <h2 class="text-2xl font-semibold text-center mb-4">
+        Access Research
+        </h2>
+
+        <p class="text-sm text-slate-600 mb-6 text-center">
+        You can either scan the QR code or enter the reference code manually.
+        </p>
+
+       <div id="qr-reader" class="w-full mb-4 hidden"></div>
+        <!-- Scan QR Button -->
+        <button
+            id="start-qr-scan"
+            class="w-full rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-3 text-sm font-medium text-white shadow hover:scale-105 transition"
+        >
+            Scan QR Code
+        </button>
+
+        <!-- OR divider -->
+        <div class="flex items-center justify-center gap-2 text-sm text-slate-400">
+            <span class="h-px flex-1 bg-slate-200"></span>
+            OR
+            <span class="h-px flex-1 bg-slate-200"></span>
+        </div>
+
+        <!-- Enter Reference Code -->
+        <div class="space-y-2">
+            <input
+            type="text"
+            id="reference-code"
+            placeholder="Enter Reference Code"
+            class="w-full rounded-xl border px-4 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            />
+            <button
+            id="submit-reference-code"
+            class="w-full rounded-xl bg-indigo-500 px-4 py-3 text-sm font-medium text-white shadow hover:bg-indigo-600 transition"
+            >
+            Submit
+            </button>
+        </div>
+        </div>
+    </div>
+    </div>
+
+  <body class="bg-slate-50 font-[Inter] text-slate-800">
+
+    <div class="flex h-screen overflow-hidden">
+      <!-- ================= SIDEBAR ================= -->
+      <aside
+        id="sidebar"
+        class="fixed inset-y-0 left-0 z-40 w-72 transform -translate-x-full sm:translate-x-0 transition-transform bg-white border-r shadow-lg flex flex-col"
+      >
+        <!-- Logo -->
+        <div class="flex items-center gap-3 px-6 py-5 border-b">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-500 text-white shadow"
+          ></div>
+          <div>
+            <h1 class="text-lg font-semibold">Research Bank</h1>
+            <p class="text-xs text-slate-500">Teacher Edition</p>
+          </div>
+        </div>
+
+        <!-- User -->
+        <div class="px-6 py-5 border-b">
+          <p class="text-sm text-slate-500">Logged in as</p>
+          <p class="font-medium" id="teacher-account">Teacher Name</p>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="px-4 py-4 flex-1 space-y-2 text-sm">
+                <a
+            href="#"
+            id="published-link"
+            class="flex items-center gap-3 rounded-xl px-4 py-3 font-medium transition hover:bg-indigo-100 hover:text-indigo-700"
+          >
+            Published Papers
+          </a>
+          <a
+            href="#"
+            id="submissions-link"
+            class="flex items-center gap-3 rounded-xl px-4 py-3 font-medium transition hover:bg-indigo-100 hover:text-indigo-700"
+          >
+            Student Submissions
+          </a>
+
+          <a
+            href="#"
+            id="account-link"
+            class="flex items-center gap-3 rounded-xl px-4 py-3 font-medium transition hover:bg-indigo-100 hover:text-indigo-700"
+          >
+            Account Settings
+          </a>
+        </nav>
+        
+   
+        <!-- Logout -->
+        <div class="px-6 py-4 border-t space-y-2">
+            <!-- scan research qrcode -->
+             <button
+            id="open-scanQRCode-modal"
+            type="button"
+            class="w-full rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-3 text-sm font-medium text-white shadow hover:scale-105 transition"
+          >
+            Scan Research QR Code
+          </button>
+          <button
+            id="logout-button"
+            class="w-full rounded-xl bg-red-500 px-4 py-3 text-sm font-medium text-white shadow hover:bg-red-600 transition"
+          >
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- ================= MAIN CONTENT ================= -->
+      <div class="flex-1 flex flex-col sm:ml-72 overflow-y-auto">
+        <!-- Top bar -->
+        <div
+          class="flex items-center justify-between p-4 border-b bg-white sm:hidden"
+        >
+          <h2 class="text-lg font-semibold">Teacher Panel</h2>
+          <button
+            id="toggle-sidebar"
+            class="text-slate-700 text-xl p-2 rounded hover:bg-slate-100 transition"
+          >
+            ☰
+          </button>
+        </div>
+
+        <main class="p-6">
+             <!-- ================= PUBLISHED PANEL ================= -->
+          <div id="published-panel" >
+            <header
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 border-b pb-4"
+            >
+              <h2 class="text-2xl font-semibold">Published Papers</h2>
+
+              <div class="flex gap-4 flex-1 sm:flex-none">
+                <input
+                  type="text"
+                  placeholder="Search published papers..."
+                  class="flex-1 rounded-xl border px-4 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                />
+                <button
+                  class="rounded-xl bg-indigo-500 px-4 py-2 text-white text-sm font-medium hover:bg-indigo-600 transition"
+                >
+                  Search
+                </button>
+              </div>
+            </header>
+
+            <div
+              id="Publish-paper-dashboard"
+              class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            ></div>
+          </div>
+          <!-- ================= SUBMISSIONS PANEL ================= -->
+          <div id="submissions-panel" class="hidden">
+            <header
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 border-b pb-4"
+            >
+              <h2 class="text-2xl font-semibold">Student Submissions</h2>
+
+              <div class="flex gap-4 flex-1 sm:flex-none">
+                <input
+                  type="text"
+                  placeholder="Search student papers..."
+                  class="flex-1 rounded-xl border px-4 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                />
+                <button
+                  class="rounded-xl bg-indigo-500 px-4 py-2 text-white text-sm font-medium hover:bg-indigo-600 transition"
+                >
+                  Search
+                </button>
+              </div>
+            </header>
+
+            <div
+              id="submission-list"
+              class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            ></div>
+          </div>
+          <!-- ================= ACCOUNT PANEL ================= -->
+          <div id="account-panel" class="hidden">
+            <h2 class="text-2xl font-semibold mb-4">Teacher Account Settings</h2>
+
+            <form class="space-y-4 max-w-md">
+              <div>
+                <label class="block text-sm font-medium text-slate-700">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  value="Teacher Name"
+                  class="w-full rounded-xl border px-4 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-700">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  value="teacher@example.com"
+                  class="w-full rounded-xl border px-4 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+
+              <button
+                class="rounded-xl bg-indigo-500 px-4 py-2 text-white text-sm font-medium hover:bg-indigo-600 transition"
+              >
+                Save Changes
+              </button>
+            </form>
+          </div>
+        </main>
+      </div>
+    </div>
+     <script type="module" src="/src/teacherPanelSwitch.js"></script>
+     <script type="module" src="/src/useraccount.js"></script>
+     <script type="module" src="/src/teacher/verifyTeacherAccount.js"></script>
+     <script type="module" src="/src/teacher/scanQRCode.js"></script>
+     <script type="module" src="/src/pdfViewer.js"></script> 
+    <script type="module" src="/src/function/getDocs.js"></script>
+  </body>
+</html>

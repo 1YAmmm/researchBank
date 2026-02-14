@@ -14,12 +14,14 @@ const accountLink = document.getElementById("account-link");
 const dashboardPanel = document.getElementById("dashboard-panel");
 const myPapersPanel = document.getElementById("mypapers-panel");
 const accountPanel = document.getElementById("account-panel");
+const researchRepoPanel = document.getElementById("research-repo-panel");
 
 function showPanel(panel, link) {
   // Hide all panels
   dashboardPanel.classList.add("hidden");
   myPapersPanel.classList.add("hidden");
   accountPanel.classList.add("hidden");
+  researchRepoPanel.classList.add("hidden");
 
   // Remove active state from links
   dashboardLink.classList.remove("bg-indigo-50", "text-indigo-600");
@@ -65,3 +67,22 @@ tabs.forEach((tab) => {
     document.getElementById(target).classList.remove("hidden");
   });
 });
+ const researchRepoLink = document.getElementById("research-repo-versioning-link");
+
+  researchRepoLink.addEventListener("click", () => {
+    // Show Research Repository panel
+    showPanel(researchRepoPanel, researchRepoLink);
+
+    // Activate Pending tab by default
+    tabs.forEach((t) => {
+      t.classList.remove("text-indigo-500", "border-b-2");
+      t.classList.add("text-gray-500");
+    });
+    contents.forEach((c) => c.classList.add("hidden"));
+
+    const pendingTab = document.querySelector('.tab-btn[data-tab="pending"]');
+    pendingTab.classList.add("text-indigo-500", "border-b-2", "border-indigo-500");
+    pendingTab.classList.remove("text-gray-500");
+
+    document.getElementById("pending").classList.remove("hidden");
+  });
